@@ -68,7 +68,8 @@ tr.new-row:hover td { background: rgba(34,197,94,0.12); }
 /* Columns */
 .col-rank { width: 50px; font-weight: 700; color: var(--muted); }
 .col-job { min-width: 280px; }
-.col-match { width: 120px; }
+.col-match { width: 110px; }
+.col-skills { width: 200px; }
 .col-portal { width: 140px; }
 .col-status { width: 130px; }
 .col-actions { width: 100px; }
@@ -87,6 +88,7 @@ tr.new-row:hover td { background: rgba(34,197,94,0.12); }
 .portal-badge.jooble { border-color: #8b5cf6; color: #a78bfa; }
 .portal-badge.adzuna { border-color: #f59e0b; color: #fbbf24; }
 .portal-badge.career { border-color: #22c55e; color: #4ade80; }
+.skills-badge { font-size: 0.65rem; color: var(--muted); margin-top: 4px; padding: 2px 6px; background: rgba(255,255,255,0.05); border: 1px solid var(--border); border-radius: 4px; display: inline-block; }
 .posted-date { font-size: 0.7rem; color: var(--muted); }
 .new-badge { background: var(--ok); color: #052e16; padding: 2px 6px; border-radius: 3px; font-size: 0.65rem; font-weight: 700; margin-left: 8px; vertical-align: middle; }
 
@@ -171,6 +173,7 @@ footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.8r
         <th class="col-rank">Rank</th>
         <th class="col-job">Job title / Company / City</th>
         <th class="col-match">CV Match</th>
+        <th class="col-skills">Skills</th>
         <th class="col-portal">Portal / Posted</th>
         <th class="col-status">Status</th>
         <th class="col-actions">Actions</th>
@@ -398,11 +401,13 @@ function jobRow(j, rank) {
       <div class="job-meta">
         ${j.company ? `<span>${escapeHtml(j.company)}</span>` : ''}
         ${j.city ? `<span>${escapeHtml(j.city)}</span>` : ''}
+        ${j.skills ? `<div class="skills-badge">${escapeHtml(j.skills)}</div>` : ''}
         ${isNewJob ? '<span class="new-badge">NEW</span>' : ''}
       </div>
       <div class="match-bar"><div class="match-fill ${matchClass}" style="width:${j.match}%"></div></div>
     </td>
     <td class="col-match"><strong>${j.match}%</strong></td>
+    <td class="col-skills">${j.skills ? escapeHtml(j.skills) : '<span style="color:var(--muted);font-size:0.75rem">—</span>'}</td>
     <td class="col-portal">
       <span class="portal-badge ${portalClass}">${escapeHtml(j.portal)}</span>
       <span class="posted-date">${escapeHtml(posted)}</span>

@@ -95,11 +95,30 @@ def exp_ok(text):
     return True
 
 def keyword_score(title, text):
+    """Resume-based match score (0-99). Higher when job matches resume skills/role/location."""
     t = (title + " " + text).lower()
-    s = 30 + sum(w for k, w in C.SKILL_WEIGHTS.items() if k in t)
-    if any(k in title.lower() for k in ("php", "laravel", "codeigniter")): s += 10
-    if re.search(r"(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(yrs|years)", t): s += 3
+
+    # Skill overlap with resume
+    skill_score = sum(w for k, w in C.SKILL_WEIGHTS.items() if k in t)
+
+    # Bonus if title matches a preferred role
+    role_bonus = 10 if any(r in title for r in C.RESUME_PREFERRED_ROLES) else 0
+
+    # Bonus if location matches resume location (Chennai)
+    loc_bonus = 5 if C.RESUME_LOCATION.lower() in t else 0
+
+    # Experience range bonus (3-8 yrs)
+    exp_bonus = 3 if re.search(r"(\d{1,2})\s*(?:-|to)\s*(\d{1,2})\s*(yrs|years)", t) else 0
+
+    s = 30 + skill_score + role_bonus + loc_bonus + exp_bonus
     return min(99, s)
+
+
+def resume_match_summary(title, text):
+    """Human-readable list of resume skills found in the job, for the AI/email note."""
+    t = (title + " " + text).lower()
+    found = [k for k in C.RESUME_SKILLS if k in t]
+    return ", ".join(found[:8])
 
 
 # ---------------------------------------------------------------- sources
@@ -254,7 +273,8 @@ def run(dry=False, force=False, collected=None):
         if not still_open(j["url"]): continue
         rec = dict(title=j["title"], company=j["company"], city=j["city"], portal=portal, url=j["url"],
                    posted=j["posted"], snippet=j["text"][:300], first_seen=today,
-                   match=keyword_score(j["title"], j["text"]), emailed=False, ai="")
+                   match=keyword_score(j["title"], j["text"]), emailed=False, ai="",
+                   skills=resume_match_summary(j["title"], j["text"]))
         if rec["match"] >= C.MIN_MATCH_TO_EMAIL - 10 and ai_used < C.AI_MAX_PER_RUN:
             res = ai_review(rec)
             if res: rec["match"], rec["ai"] = res; ai_used += 1
