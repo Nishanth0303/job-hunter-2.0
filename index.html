@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JobHuntAI | Nishanth R</title>
+<style>
+:root {
+  --bg: #0f172a; --bg-elev: #1e293b; --fg: #f1f5f9; --muted: #94a3b8;
+  --accent: #3b82f6; --accent-hover: #2563eb; --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+  --border: #334155; --card: #1e293b; --chip-bg: #1e293b; --chip-hover: #334155;
+  --bar-bg: #334155; --shadow: 0 4px 12px rgba(0,0,0,0.3);
+}
+@media (prefers-color-scheme: light) {
+  :root { --bg: #f8fafc; --bg-elev: #fff; --fg: #0f172a; --muted: #64748b;
+    --border: #e2e8f0; --card: #fff; --chip-bg: #f1f5f9; --chip-hover: #e2e8f0;
+    --bar-bg: #e2e8f0; --shadow: 0 4px 12px rgba(0,0,0,0.1); }
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: var(--bg); color: var(--fg); line-height: 1.5; min-height: 100vh; }
+
+/* Layout */
+header { background: var(--bg-elev); border-bottom: 1px solid var(--border); padding: 16px 24px; position: sticky; top: 0; z-index: 10; }
+.header-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; max-width: 1400px; margin: 0 auto; }
+h1 { font-size: 1.25rem; font-weight: 700; color: var(--fg); }
+h1 span { color: var(--muted); font-weight: 400; margin-left: 8px; }
+.meta { display: flex; align-items: center; gap: 16px; font-size: 0.85rem; color: var(--muted); }
+.badge { background: var(--chip-bg); padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; border: 1px solid var(--border); }
+.badge.ok { background: rgba(34,197,94,0.15); color: var(--ok); border-color: rgba(34,197,94,0.3); }
+.badge.err { background: rgba(239,68,68,0.15); color: var(--danger); border-color: rgba(239,68,68,0.3); }
+.btn { background: var(--accent); color: #fff; border: none; padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.85rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+.btn:hover { background: var(--accent-hover); }
+.btn.ghost { background: transparent; color: var(--fg); border: 1px solid var(--border); }
+.btn.ghost:hover { background: var(--chip-hover); }
+
+/* Stats row */
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; padding: 16px 24px; max-width: 1400px; margin: 0 auto; }
+.stat-card { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 16px; box-shadow: var(--shadow); }
+.stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 6px; }
+.stat-value { font-size: 1.75rem; font-weight: 700; color: var(--fg); }
+.stat-value.top { color: var(--ok); }
+.stat-value.pending { color: var(--accent); }
+.stat-value.applied { color: #8b5cf6; }
+.stat-value.skipped { color: var(--warn); }
+
+/* Filters */
+.filters { padding: 0 24px 16px; max-width: 1400px; margin: 0 auto; }
+.filter-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-bottom: 12px; }
+.search-box { flex: 1; min-width: 200px; }
+.search-box input { width: 100%; background: var(--bg-elev); border: 1px solid var(--border); color: var(--fg); padding: 10px 14px; border-radius: 8px; font-size: 0.9rem; }
+.search-box input:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,0.2); }
+.chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { background: var(--chip-bg); border: 1px solid var(--border); color: var(--fg); padding: 6px 12px; border-radius: 999px; font-size: 0.8rem; cursor: pointer; transition: all 0.15s; white-space: nowrap; }
+.chip:hover { background: var(--chip-hover); }
+.chip.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.chip .count { margin-left: 6px; background: rgba(255,255,255,0.2); padding: 1px 6px; border-radius: 999px; font-size: 0.7rem; }
+.chip.active .count { background: rgba(255,255,255,0.3); }
+
+/* Table */
+.table-wrap { padding: 0 24px 24px; max-width: 1400px; margin: 0 auto; overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 0.85rem; }
+th, td { padding: 12px 10px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--bg-elev); font-weight: 600; color: var(--muted); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em; position: sticky; top: 60px; z-index: 5; }
+tr:hover td { background: var(--bg-elev); }
+tr.new-row { background: rgba(34,197,94,0.08); }
+tr.new-row:hover td { background: rgba(34,197,94,0.12); }
+
+/* Columns */
+.col-rank { width: 50px; font-weight: 700; color: var(--muted); }
+.col-job { min-width: 280px; }
+.col-match { width: 120px; }
+.col-portal { width: 140px; }
+.col-status { width: 130px; }
+.col-actions { width: 100px; }
+
+.job-title { font-weight: 600; color: var(--accent); text-decoration: none; display: block; margin-bottom: 4px; }
+.job-title:hover { text-decoration: underline; }
+.job-meta { font-size: 0.75rem; color: var(--muted); display: flex; flex-wrap: wrap; gap: 8px; }
+.job-meta span { display: flex; align-items: center; gap: 4px; }
+.match-bar { height: 6px; background: var(--bar-bg); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.match-fill { height: 100%; border-radius: 3px; transition: width 0.3s; }
+.match-fill.high { background: var(--ok); }
+.match-fill.mid { background: var(--accent); }
+.match-fill.low { background: var(--warn); }
+.portal-badge { display: inline-block; background: var(--chip-bg); border: 1px solid var(--border); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem; font-weight: 600; margin-right: 6px; }
+.portal-badge.serper { border-color: #3b82f6; color: #60a5fa; }
+.portal-badge.jooble { border-color: #8b5cf6; color: #a78bfa; }
+.portal-badge.adzuna { border-color: #f59e0b; color: #fbbf24; }
+.portal-badge.career { border-color: #22c55e; color: #4ade80; }
+.posted-date { font-size: 0.7rem; color: var(--muted); }
+.new-badge { background: var(--ok); color: #052e16; padding: 2px 6px; border-radius: 3px; font-size: 0.65rem; font-weight: 700; margin-left: 8px; vertical-align: middle; }
+
+/* Status buttons */
+.status-btn { background: var(--chip-bg); border: 1px solid var(--border); color: var(--fg); padding: 6px 10px; border-radius: 6px; font-size: 0.75rem; cursor: pointer; width: 100%; text-align: left; transition: all 0.15s; }
+.status-btn:hover { background: var(--chip-hover); }
+.status-btn.active { border-color: var(--accent); background: rgba(59,130,246,0.15); color: var(--accent); }
+.status-btn.pending.active { border-color: var(--accent); background: rgba(59,130,246,0.15); color: var(--accent); }
+.status-btn.applied.active { border-color: #8b5cf6; background: rgba(139,92,246,0.15); color: #8b5cf6; }
+.status-btn.skipped.active { border-color: var(--warn); background: rgba(245,158,11,0.15); color: var(--warn); }
+.status-menu { position: absolute; background: var(--card); border: 1px solid var(--border); border-radius: 6px; box-shadow: var(--shadow); min-width: 140px; z-index: 20; display: none; }
+.status-menu.open { display: block; }
+.status-menu button { width: 100%; text-align: left; padding: 8px 12px; background: none; border: none; color: var(--fg); font-size: 0.8rem; cursor: pointer; }
+.status-menu button:hover { background: var(--chip-hover); }
+.status-menu hr { border: none; border-top: 1px solid var(--border); margin: 4px 0; }
+.skipped-reason { padding: 8px 12px; font-size: 0.75rem; color: var(--muted); background: var(--bg); border-top: 1px solid var(--border); }
+
+/* Actions */
+.apply-btn { background: var(--accent); color: #fff; border: none; padding: 8px 12px; border-radius: 6px; font-size: 0.75rem; font-weight: 600; cursor: pointer; width: 100%; text-align: center; }
+.apply-btn:hover { background: var(--accent-hover); }
+
+/* Source status panel */
+.source-panel { padding: 16px 24px; max-width: 1400px; margin: 0 auto; }
+.source-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.source-card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 12px; }
+.source-name { font-weight: 600; margin-bottom: 8px; }
+.source-stat { display: flex; justify-content: space-between; font-size: 0.8rem; margin: 4px 0; }
+.source-stat .label { color: var(--muted); }
+.source-stat .value.ok { color: var(--ok); }
+.source-stat .value.err { color: var(--danger); }
+
+/* Empty state */
+.empty { text-align: center; padding: 60px 20px; color: var(--muted); }
+.empty h3 { margin-bottom: 8px; color: var(--fg); }
+
+/* Footer */
+footer { text-align: center; padding: 24px; color: var(--muted); font-size: 0.8rem; border-top: 1px solid var(--border); margin-top: 24px; }
+
+/* Responsive */
+@media (max-width: 900px) {
+  th, td { padding: 10px 6px; }
+  .job-meta { flex-direction: column; gap: 4px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <h1>JobHuntAI <span>| Nishanth R</span></h1>
+    <div class="meta">
+      <span id="lastScan">Loading…</span>
+      <span id="nextScan" class="badge">Next scan in ~3h</span>
+      <a class="btn" href="https://github.com/" target="_blank" rel="noopener" id="scanNowBtn">Scan Now</a>
+    </div>
+  </div>
+</header>
+
+<div class="stats" id="statsRow">
+  <div class="stat-card"><div class="stat-label">Top Ranked (≥85%)</div><div class="stat-value top" id="statTop">0</div></div>
+  <div class="stat-card"><div class="stat-label">Pending Review</div><div class="stat-value pending" id="statPending">0</div></div>
+  <div class="stat-card"><div class="stat-label">Applied</div><div class="stat-value applied" id="statApplied">0</div></div>
+  <div class="stat-card"><div class="stat-label">Skipped / Reasons</div><div class="stat-value skipped" id="statSkipped">0</div></div>
+</div>
+
+<div class="filters">
+  <div class="filter-row">
+    <div class="search-box"><input type="text" id="searchInput" placeholder="Search jobs… (title, company, city, portal)"></div>
+    <div class="chip-group" id="statusTabs"></div>
+  </div>
+  <div class="filter-row">
+    <div class="chip-group" id="portalChips"></div>
+  </div>
+  <div class="filter-row">
+    <div class="chip-group" id="freshnessChips"></div>
+  </div>
+</div>
+
+<div class="table-wrap">
+  <table id="jobsTable">
+    <thead>
+      <tr>
+        <th class="col-rank">Rank</th>
+        <th class="col-job">Job title / Company / City</th>
+        <th class="col-match">CV Match</th>
+        <th class="col-portal">Portal / Posted</th>
+        <th class="col-status">Status</th>
+        <th class="col-actions">Actions</th>
+      </tr>
+    </thead>
+    <tbody id="jobsBody"></tbody>
+  </table>
+  <div class="empty" id="emptyState" style="display:none;">
+    <h3>No jobs match your filters</h3>
+    <p>Try adjusting your filters or wait for the next scan.</p>
+  </div>
+</div>
+
+<div class="source-panel">
+  <h3 style="margin-bottom:12px;font-size:0.9rem;color:var(--muted);">Source Status (Last Run)</h3>
+  <div class="source-grid" id="sourcePanel"></div>
+</div>
+
+<footer>
+  <p>JobHuntAI — Personal job hunter for Nishanth R (PHP/Laravel/CodeIgniter/React/Vue, 5 yrs exp)</p>
+  <p>Data refreshed every 3 hours via GitHub Actions. <a href="#" id="refreshBtn" style="color:var(--accent);">Refresh now</a></p>
+</footer>
+
+<script>
+const STORAGE_KEY = 'jobhunt_status_v1';
+const JOBS_URL = 'jobs.json';
+
+let allJobs = [];
+let statusMap = {}; // url -> {status: 'pending'|'applied'|'skipped', reason: ''}
+let currentFilters = { status: 'all', portal: 'all', freshness: 'all', search: '' };
+
+// --- Init ---
+async function init() {
+  loadStatusMap();
+  await fetchJobs();
+  setupEventListeners();
+  renderAll();
+  startAutoRefresh();
+}
+
+function loadStatusMap() {
+  try { statusMap = JSON.parse(localStorage.getItem(STORAGE_KEY)) || {}; }
+  catch { statusMap = {}; }
+}
+function saveStatusMap() { localStorage.setItem(STORAGE_KEY, JSON.stringify(statusMap)); }
+
+// --- Fetch ---
+async function fetchJobs() {
+  try {
+    const res = await fetch(JOBS_URL + '?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const data = await res.json();
+    allJobs = Object.values(data.jobs || {});
+    updateLastScan(data.updated);
+    renderSourcePanel(data.stats);
+  } catch (e) {
+    console.error('Failed to load jobs.json:', e);
+    document.getElementById('lastScan').textContent = 'Failed to load jobs.json';
+  }
+}
+
+function updateLastScan(iso) {
+  if (!iso) return;
+  const d = new Date(iso);
+  document.getElementById('lastScan').textContent = 'Last scan: ' + d.toLocaleString(undefined, {dateStyle:'medium', timeStyle:'short'}) + ' IST';
+  // Next scan roughly 3 hours from last
+  const next = new Date(d.getTime() + 3*60*60*1000);
+  document.getElementById('nextScan').textContent = 'Next scan ~' + next.toLocaleTimeString(undefined, {hour:'2-digit',minute:'2-digit'});
+}
+
+// --- Rendering ---
+function renderAll() {
+  renderPortalChips();
+  renderFreshnessChips();
+  renderStatusTabs();
+  filterAndRenderJobs();
+}
+
+function renderPortalChips() {
+  const counts = {};
+  allJobs.forEach(j => { counts[j.portal] = (counts[j.portal] || 0) + 1; });
+  const container = document.getElementById('portalChips');
+  const allChip = makeChip('All', allJobs.length, 'portal', 'all', counts['All'] === allJobs.length);
+  container.innerHTML = '';
+  container.appendChild(allChip);
+  Object.entries(counts).sort((a,b)=>b[1]-a[1]).forEach(([portal, count]) => {
+    container.appendChild(makeChip(portal, count, 'portal', portal));
+  });
+}
+
+function renderFreshnessChips() {
+  const now = new Date();
+  const chips = [
+    {key: 'all', label: 'All time'},
+    {key: 'today', label: 'Today', days: 0},
+    {key: 'yesterday', label: 'Yesterday', days: 1},
+    {key: '7d', label: 'Last 7 days', days: 7},
+    {key: '30d', label: 'Last 30 days', days: 30},
+  ];
+  const container = document.getElementById('freshnessChips');
+  container.innerHTML = '';
+  chips.forEach(c => {
+    let count = 0;
+    if (c.key !== 'all') {
+      const cutoff = new Date(now.getTime() - c.days * 86400000);
+      count = allJobs.filter(j => parseDate(j.first_seen) >= cutoff).length;
+    } else count = allJobs.length;
+    container.appendChild(makeChip(c.label, count, 'freshness', c.key, c.key === currentFilters.freshness));
+  });
+}
+
+function renderStatusTabs() {
+  const tabs = [
+    {key: 'all', label: 'All'},
+    {key: 'pending', label: 'Pending'},
+    {key: 'applied', label: 'Applied'},
+    {key: 'skipped', label: 'Skipped'},
+    {key: 'daywise', label: 'Day-by-day'}
+  ];
+  const container = document.getElementById('statusTabs');
+  container.innerHTML = '';
+  tabs.forEach(t => {
+    let count = 0;
+    if (t.key === 'all') count = allJobs.length;
+    else if (t.key === 'daywise') count = '📅';
+    else count = allJobs.filter(j => getJobStatus(j.url) === t.key).length;
+    container.appendChild(makeChip(t.label, count, 'status', t.key, t.key === currentFilters.status));
+  });
+}
+
+function makeChip(label, count, filterType, value, active) {
+  const el = document.createElement('button');
+  el.className = 'chip' + (active ? ' active' : '');
+  el.dataset.filter = filterType;
+  el.dataset.value = value;
+  el.innerHTML = label + (count !== undefined && count !== '📅' ? `<span class="count">${count}</span>` : (count === '📅' ? ' 📅' : ''));
+  el.addEventListener('click', () => onFilterClick(filterType, value));
+  return el;
+}
+
+function onFilterClick(filterType, value) {
+  currentFilters[filterType] = value;
+  document.querySelectorAll(`.chip[data-filter="${filterType}"]`).forEach(c => c.classList.toggle('active', c.dataset.value === value));
+  if (filterType === 'status' && value === 'daywise') {
+    renderDaywiseReport();
+  } else {
+    filterAndRenderJobs();
+  }
+}
+
+// --- Filtering ---
+function filterAndRenderJobs() {
+  let filtered = allJobs.filter(j => {
+    // Status
+    if (currentFilters.status !== 'all' && currentFilters.status !== 'daywise') {
+      if (getJobStatus(j.url) !== currentFilters.status) return false;
+    }
+    // Portal
+    if (currentFilters.portal !== 'all' && j.portal !== currentFilters.portal) return false;
+    // Freshness
+    if (currentFilters.freshness !== 'all') {
+      const now = new Date();
+      let cutoff;
+      switch (currentFilters.freshness) {
+        case 'today': cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate()); break;
+        case 'yesterday': cutoff = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); break;
+        case '7d': cutoff = new Date(now.getTime() - 7*86400000); break;
+        case '30d': cutoff = new Date(now.getTime() - 30*86400000); break;
+      }
+      if (parseDate(j.first_seen) < cutoff) return false;
+    }
+    // Search
+    if (currentFilters.search) {
+      const s = currentFilters.search.toLowerCase();
+      const hay = (j.title + ' ' + j.company + ' ' + j.city + ' ' + j.portal + ' ' + j.snippet).toLowerCase();
+      if (!hay.includes(s)) return false;
+    }
+    return true;
+  });
+
+  // Sort: new first, then match desc
+  filtered.sort((a,b) => {
+    const aNew = isNew(a), bNew = isNew(b);
+    if (aNew !== bNew) return bNew - aNew;
+    return b.match - a.match;
+  });
+
+  renderJobsTable(filtered);
+  renderStats(filtered);
+}
+
+function renderJobsTable(jobs) {
+  const tbody = document.getElementById('jobsBody');
+  const empty = document.getElementById('emptyState');
+  if (jobs.length === 0) { tbody.innerHTML = ''; empty.style.display = 'block'; return; }
+  empty.style.display = 'none';
+  tbody.innerHTML = jobs.map((j, i) => jobRow(j, i+1)).join('');
+  // Attach status dropdown listeners
+  document.querySelectorAll('.status-btn').forEach(btn => {
+    btn.addEventListener('click', e => toggleStatusMenu(e, btn));
+  });
+  document.querySelectorAll('.status-menu button').forEach(btn => {
+    btn.addEventListener('click', e => selectStatus(e, btn));
+  });
+  document.querySelectorAll('.apply-btn').forEach(btn => {
+    btn.addEventListener('click', e => { e.stopPropagation(); window.open(btn.dataset.url, '_blank', 'noopener'); });
+  });
+  document.querySelectorAll('.job-title').forEach(a => {
+    a.addEventListener('click', e => { e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); });
+  });
+  // Close menus on outside click
+  document.addEventListener('click', closeAllStatusMenus);
+}
+
+function jobRow(j, rank) {
+  const isNewJob = isNew(j);
+  const status = getJobStatus(j.url);
+  const matchClass = j.match >= 85 ? 'high' : j.match >= 70 ? 'mid' : 'low';
+  const portalClass = j.portal.toLowerCase().includes('career') ? 'career' : j.portal.toLowerCase().replace(' ', '');
+  const posted = j.posted || j.first_seen || '';
+  return `<tr class="${isNewJob ? 'new-row' : ''}">
+    <td class="col-rank">${rank}</td>
+    <td class="col-job">
+      <a class="job-title" href="${escapeHtml(j.url)}" target="_blank" rel="noopener">${escapeHtml(j.title)}</a>
+      <div class="job-meta">
+        ${j.company ? `<span>${escapeHtml(j.company)}</span>` : ''}
+        ${j.city ? `<span>${escapeHtml(j.city)}</span>` : ''}
+        ${isNewJob ? '<span class="new-badge">NEW</span>' : ''}
+      </div>
+      <div class="match-bar"><div class="match-fill ${matchClass}" style="width:${j.match}%"></div></div>
+    </td>
+    <td class="col-match"><strong>${j.match}%</strong></td>
+    <td class="col-portal">
+      <span class="portal-badge ${portalClass}">${escapeHtml(j.portal)}</span>
+      <span class="posted-date">${escapeHtml(posted)}</span>
+    </td>
+    <td class="col-status">
+      <div class="status-wrapper" style="position:relative;">
+        <button class="status-btn ${status} active" data-url="${escapeHtml(j.url)}" data-status="${status}">${capitalize(status)}</button>
+        <div class="status-menu" data-url="${escapeHtml(j.url)}">
+          <button data-status="pending">Pending</button>
+          <button data-status="applied">Applied</button>
+          <hr>
+          <button data-status="skipped" data-reason="Not interested">Skipped: Not interested</button>
+          <button data-status="skipped" data-reason="Wrong stack">Skipped: Wrong stack</button>
+          <button data-status="skipped" data-reason="Too junior">Skipped: Too junior</button>
+          <button data-status="skipped" data-reason="Too senior">Skipped: Too senior</button>
+          <button data-status="skipped" data-reason="Location">Skipped: Location</button>
+          <button data-status="skipped" data-reason="Other">Skipped: Other</button>
+        </div>
+      </div>
+      ${status === 'skipped' && statusMap[j.url]?.reason ? `<div class="skipped-reason">${escapeHtml(statusMap[j.url].reason)}</div>` : ''}
+    </td>
+    <td class="col-actions">
+      <button class="apply-btn" data-url="${escapeHtml(j.url)}">Apply Now</button>
+    </td>
+  </tr>`;
+}
+
+function renderStats(jobs) {
+  const top = jobs.filter(j => j.match >= 85).length;
+  const pending = jobs.filter(j => getJobStatus(j.url) === 'pending').length;
+  const applied = jobs.filter(j => getJobStatus(j.url) === 'applied').length;
+  const skipped = jobs.filter(j => getJobStatus(j.url) === 'skipped').length;
+  document.getElementById('statTop').textContent = top;
+  document.getElementById('statPending').textContent = pending;
+  document.getElementById('statApplied').textContent = applied;
+  document.getElementById('statSkipped').textContent = skipped;
+}
+
+function renderSourcePanel(stats) {
+  const container = document.getElementById('sourcePanel');
+  if (!stats) { container.innerHTML = '<p style="color:var(--muted)">No stats available</p>'; return; }
+  container.innerHTML = Object.entries(stats).map(([name, s]) => `
+    <div class="source-card">
+      <div class="source-name">${escapeHtml(name)}</div>
+      <div class="source-stat"><span class="label">Successful queries</span><span class="value ${s.ok>0?'ok':''}">${s.ok}</span></div>
+      <div class="source-stat"><span class="label">Errors</span><span class="value ${s.errors.length>0?'err':''}">${s.errors.length}</span></div>
+      ${s.errors.length ? `<div style="margin-top:8px;font-size:0.7rem;color:var(--danger);">${s.errors.map(e=>escapeHtml(e)).join('<br>')}</div>` : ''}
+    </div>
+  `).join('');
+}
+
+function renderDaywiseReport() {
+  const tbody = document.getElementById('jobsBody');
+  const empty = document.getElementById('emptyState');
+  // Group by first_seen
+  const byDay = {};
+  allJobs.forEach(j => {
+    const day = j.first_seen || 'Unknown';
+    if (!byDay[day]) byDay[day] = [];
+    byDay[day].push(j);
+  });
+  const days = Object.keys(byDay).sort().reverse();
+  let html = '';
+  days.forEach(day => {
+    html += `<tr style="background:var(--bg-elev);"><td colspan="6"><strong>${escapeHtml(day)}</strong> (${byDay[day].length} jobs)</td></tr>`;
+    byDay[day].forEach((j, i) => { html += jobRow(j, i+1); });
+  });
+  tbody.innerHTML = html || '<tr><td colspan="6" class="empty">No jobs</td></tr>';
+  empty.style.display = 'none';
+  // Re-attach listeners
+  document.querySelectorAll('.status-btn').forEach(btn => btn.addEventListener('click', e => toggleStatusMenu(e, btn)));
+  document.querySelectorAll('.status-menu button').forEach(btn => btn.addEventListener('click', e => selectStatus(e, btn)));
+  document.querySelectorAll('.apply-btn').forEach(btn => btn.addEventListener('click', e => { e.stopPropagation(); window.open(btn.dataset.url, '_blank', 'noopener'); }));
+  document.querySelectorAll('.job-title').forEach(a => a.addEventListener('click', e => { e.stopPropagation(); window.open(a.href, '_blank', 'noopener'); }));
+}
+
+// --- Status handling ---
+function getJobStatus(url) { return statusMap[url]?.status || 'pending'; }
+function setJobStatus(url, status, reason) {
+  statusMap[url] = { status, reason: reason || '' };
+  saveStatusMap();
+  renderAll(); // re-render to update chips and row
+}
+function toggleStatusMenu(e, btn) { e.stopPropagation(); const menu = btn.nextElementSibling; closeAllStatusMenus(); menu.classList.toggle('open'); }
+function closeAllStatusMenus() { document.querySelectorAll('.status-menu.open').forEach(m => m.classList.remove('open')); }
+function selectStatus(e, btn) {
+  e.stopPropagation();
+  const menu = btn.closest('.status-menu');
+  const url = menu.dataset.url;
+  const status = btn.dataset.status;
+  const reason = btn.dataset.reason || '';
+  setJobStatus(url, status, reason);
+  closeAllStatusMenus();
+}
+
+// --- Helpers ---
+function isNew(job) { return job.first_seen === new Date().toISOString().split('T')[0]; }
+function parseDate(s) { const d = new Date(s); return isNaN(d) ? new Date(0) : d; }
+function capitalize(s) { return s.charAt(0).toUpperCase() + s.slice(1); }
+function escapeHtml(s) { return String(s || '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+
+// --- Event listeners ---
+function setupEventListeners() {
+  document.getElementById('searchInput').addEventListener('input', e => {
+    currentFilters.search = e.target.value;
+    filterAndRenderJobs();
+  });
+  document.getElementById('refreshBtn').addEventListener('click', async e => {
+    e.preventDefault();
+    await fetchJobs();
+    renderAll();
+  });
+  document.getElementById('scanNowBtn').addEventListener('click', e => {
+    // Link will be updated after fetchJobs knows repo
+  });
+}
+
+// --- Auto refresh ---
+function startAutoRefresh() {
+  setInterval(async () => {
+    await fetchJobs();
+    renderAll();
+  }, 10 * 60 * 1000); // 10 minutes
+}
+
+// --- Start ---
+init();
+</script>
+</body>
+</html>

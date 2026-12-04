@@ -1,0 +1,119 @@
+{
+ "jobs": {
+  "https://glassdoor.co.in/job-listing/jv": {
+   "title": "PHP / Vue.js Developer Job",
+   "company": "NTT DATA",
+   "city": "Chennai",
+   "portal": "Glassdoor",
+   "url": "https://www.glassdoor.co.in/job-listing/jv?jl=1010343722284",
+   "posted": "1 day ago",
+   "snippet": "We are currently seeking a PHP / Vue.js Developer to join our team in Chennai, Tamil Nādu (IN-TN), India (IN). The difference you'll make. Software ...",
+   "first_seen": "2026-12-04",
+   "match": 65,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224": {
+   "title": "PHP & Laravel Developer",
+   "company": "Mayura Consultancy Services",
+   "city": "Coimbatore",
+   "portal": "LinkedIn",
+   "url": "https://in.linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
+   "posted": "18 hours ago",
+   "snippet": "Software Engineer, PHP(Laravel). N-able. Bengaluru, Karnataka, India 6 days ... Coimbatore, Tamil Nadu, India 1 day ago. PHP Developer. PHP Developer.",
+   "first_seen": "2026-12-04",
+   "match": 75,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918": {
+   "title": "Full-Stack PHP / Laravel Developer",
+   "company": "",
+   "city": "Coimbatore",
+   "portal": "Shine",
+   "url": "https://www.shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
+   "posted": "5 days ago",
+   "snippet": "PHP Laravel Developer. 2 to 6 Yrs Not Disclosed Bangalore. Required:PHP ... Developer jobs in Coimbatore→ · Developer jobs in Puducherry→ · Developer jobs ...",
+   "first_seen": "2026-12-04",
+   "match": 78,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595": {
+   "title": "Senior PHP Developer (Team Lead Position)",
+   "company": "",
+   "city": "Coimbatore",
+   "portal": "Shine",
+   "url": "https://www.shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
+   "posted": "4 days ago",
+   "snippet": "Senior PHP Laravel Developer. 0 to 4 Yrs Not Disclosed Bangalore. Required ... Senior php developer jobs in Coimbatore→ · Senior php developer jobs in ...",
+   "first_seen": "2026-12-04",
+   "match": 78,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551": {
+   "title": "Software Engineer, PHP(Laravel)",
+   "company": "N-able",
+   "city": "Bengaluru",
+   "portal": "LinkedIn",
+   "url": "https://in.linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
+   "posted": "7 days ago",
+   "snippet": "Apply for Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role. See responsibilities, qualifications ...",
+   "first_seen": "2026-12-04",
+   "match": 75,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232": {
+   "title": "Senior Software Engineer, PHP(Laravel)",
+   "company": "N-able",
+   "city": "Bengaluru",
+   "portal": "LinkedIn",
+   "url": "https://in.linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
+   "posted": "7 days ago",
+   "snippet": "Apply for Senior Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role.",
+   "first_seen": "2026-12-04",
+   "match": 75,
+   "emailed": true,
+   "ai": ""
+  },
+  "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594": {
+   "title": "PHP Developer/Team Leader (Bengaluru)",
+   "company": "",
+   "city": "Bengaluru",
+   "portal": "Shine",
+   "url": "https://www.shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594",
+   "posted": "5 days ago",
+   "snippet": "PHP·Laravel·Codeigniter·Angular Apply. SG. SIRI Group1 week ago. Web Developer ( PHP ) (Bengaluru). 0 to 4 Yrs Not Disclosed Bangalore. Required:PHP·Laravel ...",
+   "first_seen": "2026-12-04",
+   "match": 88,
+   "emailed": true,
+   "ai": ""
+  }
+ },
+ "keys": {
+  "phpvuejsdeveloperjobnttdata": "https://glassdoor.co.in/job-listing/jv",
+  "phplaraveldevelopermayuraconsultancyservices": "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
+  "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918": "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
+  "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595": "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
+  "softwareengineerphplaravelnable": "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
+  "seniorsoftwareengineerphplaravelnable": "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
+  "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594": "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594"
+ },
+ "stats": {
+  "Serper": {
+   "ok": 12,
+   "errors": []
+  },
+  "Jooble": {
+   "ok": 15,
+   "errors": []
+  },
+  "Adzuna": {
+   "ok": 0,
+   "errors": []
+  }
+ },
+ "updated": "2026-12-04T14:22:18.280634+05:30"
+}
