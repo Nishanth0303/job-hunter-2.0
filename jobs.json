@@ -1,164 +1,186 @@
 {
- "jobs": {
-  "https://glassdoor.co.in/job-listing/jv": {
-   "title": "PHP / Vue.js Developer Job",
-   "company": "NTT DATA",
-   "city": "Chennai",
-   "portal": "Glassdoor",
-   "url": "https://www.glassdoor.co.in/job-listing/jv?jl=1010343722284",
-   "posted": "1 day ago",
-   "snippet": "We are currently seeking a PHP / Vue.js Developer to join our team in Chennai, Tamil Nādu (IN-TN), India (IN). The difference you'll make. Software ...",
-   "first_seen": "2026-12-04",
-   "match": 65,
-   "emailed": true,
-   "ai": ""
+  "jobs": {
+    "https://naukri.com/job-listings-laravel-developer-onemodo-technologies-chennai-teynampet-1-to-4-years-301126506192": {
+      "title": "Laravel Developer",
+      "company": "Onemodo Technologies",
+      "city": "Chennai",
+      "portal": "Naukri",
+      "url": "https://www.naukri.com/job-listings-laravel-developer-onemodo-technologies-chennai-teynampet-1-to-4-years-301126506192",
+      "posted": "1 day ago",
+      "snippet": "Laravel Developer at Onemodo Technologies, Chennai (Teynampet). Experience: 1-4 years. Skills: PHP 8.x, Laravel, OOP, MVC, Eloquent ORM, RESTful APIs, MySQL, Git, JavaScript, jQuery, AJAX. Full-time role.",
+      "first_seen": "2026-12-05",
+      "match": 95,
+      "emailed": false,
+      "ai": "",
+      "skills": "php, laravel, mysql, rest api, javascript, jquery, ajax, git, oop, mvc, eloquent"
+    },
+    "https://glassdoor.co.in/job-listing/jv": {
+      "title": "PHP / Vue.js Developer Job",
+      "company": "NTT DATA",
+      "city": "Chennai",
+      "portal": "Glassdoor",
+      "url": "https://www.glassdoor.co.in/job-listing/jv?jl=1010343722284",
+      "posted": "1 day ago",
+      "snippet": "We are currently seeking a PHP / Vue.js Developer to join our team in Chennai, Tamil Nādu (IN-TN), India (IN). The difference you'll make. Software ...",
+      "first_seen": "2026-12-04",
+      "match": 65,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, vue, javascript, mysql, rest api"
+    },
+    "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224": {
+      "title": "PHP & Laravel Developer",
+      "company": "Mayura Consultancy Services",
+      "city": "Coimbatore",
+      "portal": "LinkedIn",
+      "url": "https://in.linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
+      "posted": "18 hours ago",
+      "snippet": "Software Engineer, PHP(Laravel). N-able. Bengaluru, Karnataka, India 6 days ... Coimbatore, Tamil Nadu, India 1 day ago. PHP Developer. PHP Developer.",
+      "first_seen": "2026-12-04",
+      "match": 75,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, rest api"
+    },
+    "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918": {
+      "title": "Full-Stack PHP / Laravel Developer",
+      "company": "Ajayad International LLP",
+      "city": "Coimbatore",
+      "portal": "Shine",
+      "url": "https://www.shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
+      "posted": "5 days ago",
+      "snippet": "PHP Laravel Developer. 2 to 6 Yrs Not Disclosed Bangalore. Required:PHP ... Developer jobs in Coimbatore→ · Developer jobs in Puducherry→ · Developer jobs ...",
+      "first_seen": "2026-12-04",
+      "match": 78,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, react, rest api, javascript"
+    },
+    "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595": {
+      "title": "Senior PHP Developer (Team Lead Position)",
+      "company": "Tulasi Technologies",
+      "city": "Coimbatore",
+      "portal": "Shine",
+      "url": "https://www.shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
+      "posted": "4 days ago",
+      "snippet": "Senior PHP Laravel Developer. 0 to 4 Yrs Not Disclosed Bangalore. Required ... Senior php developer jobs in Coimbatore→ · Senior php developer jobs in ...",
+      "first_seen": "2026-12-04",
+      "match": 78,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, codeigniter, rest api"
+    },
+    "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551": {
+      "title": "Software Engineer, PHP(Laravel)",
+      "company": "N-able",
+      "city": "Bengaluru",
+      "portal": "LinkedIn",
+      "url": "https://in.linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
+      "posted": "7 days ago",
+      "snippet": "Apply for Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role. See responsibilities, qualifications ...",
+      "first_seen": "2026-12-04",
+      "match": 75,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, rest api, javascript"
+    },
+    "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232": {
+      "title": "Senior Software Engineer, PHP(Laravel)",
+      "company": "N-able",
+      "city": "Bengaluru",
+      "portal": "LinkedIn",
+      "url": "https://in.linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
+      "posted": "7 days ago",
+      "snippet": "Apply for Senior Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role.",
+      "first_seen": "2026-12-04",
+      "match": 75,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, rest api, docker, ci/cd"
+    },
+    "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594": {
+      "title": "PHP Developer/Team Leader (Bengaluru)",
+      "company": "Century Software Distribution",
+      "city": "Bengaluru",
+      "portal": "Shine",
+      "url": "https://www.shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594",
+      "posted": "5 days ago",
+      "snippet": "PHP·Laravel·Codeigniter·Angular Apply. SG. SIRI Group1 week ago. Web Developer ( PHP ) (Bengaluru). 0 to 4 Yrs Not Disclosed Bangalore. Required:PHP·Laravel ...",
+      "first_seen": "2026-12-04",
+      "match": 88,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, codeigniter, mysql, rest api, javascript, jquery"
+    },
+    "https://indeed.com/viewjob?jk=56b945d34fff5333": {
+      "title": "PHP Laravel Developer",
+      "company": "Kovilambakkam, Chennai, Tamil Nadu",
+      "city": "Chennai",
+      "portal": "Indeed",
+      "url": "https://in.indeed.com/viewjob?jk=56b945d34fff5333",
+      "posted": "4 days ago",
+      "snippet": "Job Title: PHP Laravel Developer. Experience: 2-3 yrs. Location: Chennai Employment Type: Full-Time Salary: ₹2 LPA – ₹3 LPA (As per company standards).",
+      "first_seen": "2026-12-04",
+      "match": 73,
+      "emailed": true,
+      "ai": "",
+      "skills": "php, laravel, mysql, rest api"
+    },
+    "https://naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191": {
+      "title": "Vue.js Developer",
+      "company": "Clover Infotech",
+      "city": "Chennai",
+      "portal": "Naukri",
+      "url": "https://www.naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191?src=companyPageJobsMob&sid=17960686496112745&xp=5&px=1",
+      "posted": "4 days ago",
+      "snippet": "Job Description for Vue.js Developer in Clover Infotech in Mumbai,Pune,Chennai,Gurugram,Bengaluru for 2 to 4 years of experience. Apply Now!",
+      "first_seen": "2026-12-04",
+      "match": 43,
+      "emailed": false,
+      "ai": "",
+      "skills": "vue, javascript, html5, css3"
+    },
+    "https://naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513": {
+      "title": "PHP Web Developer",
+      "company": "Creative Hands HR",
+      "city": "Chennai",
+      "portal": "Naukri",
+      "url": "https://www.naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513",
+      "posted": "2 days ago",
+      "snippet": "Job description. Location- Chennai/ Bengaluru/Hyderabad. Participating in a team-oriented environment to develop complex web-based applications.",
+      "first_seen": "2026-12-04",
+      "match": 55,
+      "emailed": false,
+      "ai": "",
+      "skills": "php, mysql, javascript, jquery, ajax"
+    }
   },
-  "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224": {
-   "title": "PHP & Laravel Developer",
-   "company": "Mayura Consultancy Services",
-   "city": "Coimbatore",
-   "portal": "LinkedIn",
-   "url": "https://in.linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
-   "posted": "18 hours ago",
-   "snippet": "Software Engineer, PHP(Laravel). N-able. Bengaluru, Karnataka, India 6 days ... Coimbatore, Tamil Nadu, India 1 day ago. PHP Developer. PHP Developer.",
-   "first_seen": "2026-12-04",
-   "match": 75,
-   "emailed": true,
-   "ai": ""
+  "keys": {
+    "laraveldeveloperonemodotechnologies": "https://naukri.com/job-listings-laravel-developer-onemodo-technologies-chennai-teynampet-1-to-4-years-301126506192",
+    "phpvuejsdeveloperjobnttdata": "https://glassdoor.co.in/job-listing/jv",
+    "phplaraveldevelopermayuraconsultancyservices": "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
+    "fullstackphplaraveldeveloperajayadinternationalllp": "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
+    "seniorphpdeveloperteamleadpositiontulasitechnologies": "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
+    "softwareengineerphplaravelnable": "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
+    "seniorsoftwareengineerphplaravelnable": "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
+    "phpdeveloperteamleaderbengalurucenturysoftwaredistribution": "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594",
+    "phplaraveldeveloperkovilambakkamchennaitamil": "https://indeed.com/viewjob?jk=56b945d34fff5333",
+    "vuejsdevelopercloverinfotech": "https://naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191",
+    "phpwebdevelopercreativehandshr": "https://naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513"
   },
-  "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918": {
-   "title": "Full-Stack PHP / Laravel Developer",
-   "company": "",
-   "city": "Coimbatore",
-   "portal": "Shine",
-   "url": "https://www.shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
-   "posted": "5 days ago",
-   "snippet": "PHP Laravel Developer. 2 to 6 Yrs Not Disclosed Bangalore. Required:PHP ... Developer jobs in Coimbatore→ · Developer jobs in Puducherry→ · Developer jobs ...",
-   "first_seen": "2026-12-04",
-   "match": 78,
-   "emailed": true,
-   "ai": ""
+  "stats": {
+    "Serper": {
+      "ok": 12,
+      "errors": []
+    },
+    "Jooble": {
+      "ok": 15,
+      "errors": []
+    },
+    "Adzuna": {
+      "ok": 0,
+      "errors": []
+    }
   },
-  "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595": {
-   "title": "Senior PHP Developer (Team Lead Position)",
-   "company": "",
-   "city": "Coimbatore",
-   "portal": "Shine",
-   "url": "https://www.shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
-   "posted": "4 days ago",
-   "snippet": "Senior PHP Laravel Developer. 0 to 4 Yrs Not Disclosed Bangalore. Required ... Senior php developer jobs in Coimbatore→ · Senior php developer jobs in ...",
-   "first_seen": "2026-12-04",
-   "match": 78,
-   "emailed": true,
-   "ai": ""
-  },
-  "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551": {
-   "title": "Software Engineer, PHP(Laravel)",
-   "company": "N-able",
-   "city": "Bengaluru",
-   "portal": "LinkedIn",
-   "url": "https://in.linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
-   "posted": "7 days ago",
-   "snippet": "Apply for Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role. See responsibilities, qualifications ...",
-   "first_seen": "2026-12-04",
-   "match": 75,
-   "emailed": true,
-   "ai": ""
-  },
-  "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232": {
-   "title": "Senior Software Engineer, PHP(Laravel)",
-   "company": "N-able",
-   "city": "Bengaluru",
-   "portal": "LinkedIn",
-   "url": "https://in.linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
-   "posted": "7 days ago",
-   "snippet": "Apply for Senior Software Engineer, PHP(Laravel) at N-able in Bengaluru, Karnataka, India. Full-time Mid-Senior level role.",
-   "first_seen": "2026-12-04",
-   "match": 75,
-   "emailed": true,
-   "ai": ""
-  },
-  "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594": {
-   "title": "PHP Developer/Team Leader (Bengaluru)",
-   "company": "",
-   "city": "Bengaluru",
-   "portal": "Shine",
-   "url": "https://www.shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594",
-   "posted": "5 days ago",
-   "snippet": "PHP·Laravel·Codeigniter·Angular Apply. SG. SIRI Group1 week ago. Web Developer ( PHP ) (Bengaluru). 0 to 4 Yrs Not Disclosed Bangalore. Required:PHP·Laravel ...",
-   "first_seen": "2026-12-04",
-   "match": 88,
-   "emailed": true,
-   "ai": ""
-  },
-  "https://indeed.com/viewjob?jk=56b945d34fff5333": {
-   "title": "PHP Laravel Developer",
-   "company": "Kovilambakkam, Chennai, Tamil ...",
-   "city": "Chennai",
-   "portal": "Indeed",
-   "url": "https://in.indeed.com/viewjob?jk=56b945d34fff5333",
-   "posted": "4 days ago",
-   "snippet": "Job Title: PHP Laravel Developer. Experience: 2-3 yrs. Location: Chennai Employment Type: Full-Time Salary: ₹2 LPA – ₹3 LPA (As per company standards).",
-   "first_seen": "2026-12-04",
-   "match": 73,
-   "emailed": true,
-   "ai": "",
-   "skills": "php, laravel"
-  },
-  "https://naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191": {
-   "title": "Vue.js Developer",
-   "company": "Clover Infotech",
-   "city": "Chennai",
-   "portal": "Naukri",
-   "url": "https://www.naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191?src=companyPageJobsMob&sid=17960686496112745&xp=5&px=1",
-   "posted": "4 days ago",
-   "snippet": "Job Description for Vue.js Developer in Clover Infotech in Mumbai,Pune,Chennai,Gurugram,Bengaluru for 2 to 4 years of experience. Apply Now!",
-   "first_seen": "2026-12-04",
-   "match": 43,
-   "emailed": false,
-   "ai": "",
-   "skills": "vue"
-  },
-  "https://naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513": {
-   "title": "PHP Web Developer",
-   "company": "Hyderabad,Bengaluru,Chennai",
-   "city": "Chennai",
-   "portal": "Naukri",
-   "url": "https://www.naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513",
-   "posted": "2 days ago",
-   "snippet": "Job description. Location- Chennai/ Bengaluru/Hyderabad. Participating in a team-oriented environment to develop complex web-based applications.",
-   "first_seen": "2026-12-04",
-   "match": 55,
-   "emailed": false,
-   "ai": "",
-   "skills": "php"
-  }
- },
- "keys": {
-  "phpvuejsdeveloperjobnttdata": "https://glassdoor.co.in/job-listing/jv",
-  "phplaraveldevelopermayuraconsultancyservices": "https://linkedin.com/jobs/view/php-laravel-developer-at-mayura-consultancy-services-4495705224",
-  "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918": "https://shine.com/jobs/full-stack-php-laravel-developer/ajyad-international-llp/20163918",
-  "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595": "https://shine.com/jobs/senior-php-developer-team-lead-position/tulasi-technologies/20169595",
-  "softwareengineerphplaravelnable": "https://linkedin.com/jobs/view/software-engineer-php-laravel-at-n-able-4494201551",
-  "seniorsoftwareengineerphplaravelnable": "https://linkedin.com/jobs/view/senior-software-engineer-php-laravel-at-n-able-4494209232",
-  "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594": "https://shine.com/jobs/php-developer-team-leader-bengaluru/century-software-distribution/20169594",
-  "phplaraveldeveloperkovilambakkamchennaitamil": "https://indeed.com/viewjob?jk=56b945d34fff5333",
-  "vuejsdevelopercloverinfotech": "https://naukri.com/job-listings-vue-js-developer-clover-infotech-pvt-ltd-mumbai-pune-chennai-gurugram-bengaluru-2-to-4-years-301126506191",
-  "phpwebdeveloperhyderabadbengaluruchennai": "https://naukri.com/job-listings-php-web-developer-creative-hands-hr-hyderabad-chennai-bengaluru-0-to-4-years-021226011513"
- },
- "stats": {
-  "Serper": {
-   "ok": 12,
-   "errors": []
-  },
-  "Jooble": {
-   "ok": 15,
-   "errors": []
-  },
-  "Adzuna": {
-   "ok": 0,
-   "errors": []
-  }
- },
- "updated": "2026-12-04T15:36:34.529046+05:30"
+  "updated": "2026-12-05T10:00:00.000000+05:30"
 }
