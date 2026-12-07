@@ -14,8 +14,8 @@ ADZUNA_APP_KEY    = os.environ.get("ADZUNA_APP_KEY", "")      # optional
 ANTHROPIC_API_KEY = os.environ.get("ANTHROPIC_API_KEY", "")   # optional: AI match check
 
 # ---------- EMAIL (Gmail App Password, not your normal password) ----------
-EMAIL_FROM         = os.environ.get("EMAIL_FROM", "r.nishanth2004@gmail.com")
-EMAIL_TO           = os.environ.get("EMAIL_TO", "r.nishanth2004@gmail.com")
+EMAIL_FROM         = os.environ.get("EMAIL_FROM") or "r.nishanth2004@gmail.com"
+EMAIL_TO           = os.environ.get("EMAIL_TO") or "r.nishanth2004@gmail.com"
 GMAIL_APP_PASSWORD = os.environ.get("GMAIL_APP_PASSWORD", "") # 16-char app password
 SMTP_HOST, SMTP_PORT = "smtp.gmail.com", 465
 
@@ -38,6 +38,15 @@ BLOCK_WORDS = ["salesforce", "servicenow", "workday", "peoplesoft", "sap abap", 
                "junior", "entry level", "entry-level", "0-1 year", "0-2 year", "0 to 1", "0 to 2",
                "trainee", "graduate", "campus", "0 year", "1 year exp", "1 yr exp"]
 MUST_HAVE_ANY = ["php", "laravel", "codeigniter", "vue"]
+
+# ---------- RESUME DATA ----------
+RESUME_SKILLS = ["php", "laravel", "codeigniter", "mysql", "rest api", "javascript", "jquery", "ajax",
+                 "html5", "css3", "bootstrap", "react", "git", "node.js", "cloud s3", "payment gateway",
+                 "erp", "cms", "billing", "e-commerce", "scrum", "docker", "ci/cd", "vue"]
+RESUME_EXPERIENCE_YEARS = 5
+RESUME_LOCATION = "Chennai"
+RESUME_PREFERRED_ROLES = ["php developer", "laravel developer", "codeigniter developer",
+                          "full stack developer", "application developer", "web developer"]
 
 # ---------- MATCHING (weights add up; capped at 99) ----------
 SKILL_WEIGHTS = {"php": 20, "laravel": 15, "codeigniter": 10, "mysql": 8, "react": 5, "vue": 5,

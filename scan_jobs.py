@@ -1,14 +1,20 @@
 #!/usr/bin/env python3
 """JobHuntAI - finds new PHP/Laravel jobs across Indian portals, emails only NEW ones.
 Usage: python scan_jobs.py [--force] [--dry-run] [--test-email]"""
-import argparse, datetime as dt, html, json, os, re, smtplib, sys
+import argparse, datetime as dt, html, importlib.util, json, os, re, smtplib, sys
 from email.mime.multipart import MIMEMultipart
 from email.mime.text import MIMEText
 from urllib.parse import urlparse, parse_qs
 import requests
-import config as C
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+try:
+    import config as C
+except ModuleNotFoundError:
+    _tpl_path = os.path.join(HERE, "config.template.py")
+    _spec = importlib.util.spec_from_file_location("config", _tpl_path)
+    C = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(C)
 STATE = os.path.join(HERE, "jobs.json")
 IST = dt.timezone(dt.timedelta(hours=5, minutes=30))
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
@@ -102,7 +108,7 @@ def keyword_score(title, text):
     skill_score = sum(w for k, w in C.SKILL_WEIGHTS.items() if k in t)
 
     # Bonus if title matches a preferred role
-    role_bonus = 10 if any(r in title for r in C.RESUME_PREFERRED_ROLES) else 0
+    role_bonus = 10 if any(r in title.lower() for r in C.RESUME_PREFERRED_ROLES) else 0
 
     # Bonus if location matches resume location (Chennai)
     loc_bonus = 5 if C.RESUME_LOCATION.lower() in t else 0
