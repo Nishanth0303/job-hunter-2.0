@@ -11,6 +11,7 @@
   --accent: #3b82f6; --accent-hover: #2563eb; --accent-glow: rgba(59,130,246,0.4);
   --ok: #22c55e; --ok-glow: rgba(34,197,94,0.3);
   --warn: #f59e0b; --danger: #ef4444;
+  --applied: #8b5cf6; --applied-glow: rgba(139,92,246,0.3);
   --border: #1f2937; --border-bright: #374151;
   --card: #111827; --card-border: #1f2937;
   --chip-bg: #1f2937; --chip-hover: #374151;
@@ -132,9 +133,8 @@ h1 span { font-weight: 400; font-size: 1rem; background: linear-gradient(135deg,
 .job-meta { display: flex; flex-wrap: wrap; gap: 8px 12px; font-size: 0.75rem; color: var(--muted); align-items: center; }
 .job-meta span { display: flex; align-items: center; gap: 4px; }
 .portal-tag { display: inline-flex; align-items: center; gap: 4px; padding: 4px 10px; border-radius: var(--radius-xs); font-size: 0.65rem; font-weight: 600; letter-spacing: 0.02em; }
+.portal-tag.firecrawl { background: rgba(255,107,53,0.15); color: #ff9f7a; border: 1px solid rgba(255,107,53,0.3); }
 .portal-tag.serper { background: rgba(59,130,246,0.15); color: #60a5fa; border: 1px solid rgba(59,130,246,0.3); }
-.portal-tag.jooble { background: rgba(139,92,246,0.15); color: #a78bfa; border: 1px solid rgba(139,92,246,0.3); }
-.portal-tag.adzuna { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
 .portal-tag.linkedin { background: rgba(10,102,194,0.15); color: #3b82f6; border: 1px solid rgba(10,102,194,0.3); }
 .portal-tag.naukri { background: rgba(245,101,101,0.15); color: #f87171; border: 1px solid rgba(245,101,101,0.3); }
 .portal-tag.shine { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.3); }
@@ -217,6 +217,20 @@ footer { text-align: center; padding: 32px 24px; color: var(--muted); font-size:
 footer a { color: var(--accent); text-decoration: none; }
 footer a:hover { text-decoration: underline; }
 
+/* Applied Section */
+.applied-section { padding: 20px 24px; max-width: 1500px; margin: 0 auto; }
+.applied-section h3 { font-size: 0.875rem; font-weight: 700; color: var(--muted-strong); text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 16px; }
+.applied-job-card { background: var(--card); border: 1px solid var(--card-border); border-radius: var(--radius); padding: 20px; margin-bottom: 16px; transition: all var(--transition); }
+.applied-job-card:hover { border-color: var(--border-bright); box-shadow: var(--shadow-sm); }
+.applied-job-card .portal-tag { font-size: 0.7rem; padding: 4px 10px; }
+.applied-job-card .applied-status { color: var(--applied); font-weight: 700; }
+.applied-job-card h4 { font-size: 1rem; font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+.applied-job-card p { font-size: 0.875rem; color: var(--muted); margin-bottom: 12px; }
+.applied-job-card .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; font-size: 0.7rem; }
+.applied-job-card .skill-tag { padding: 2px 6px; border-radius: var(--radius-xs); font-size: 0.7rem; }
+.applied-job-card .skill-tag.primary { background: rgba(139,92,246,0.1); color: var(--accent); border: 1px solid rgba(139,92,246,0.3); }
+.applied-job-card .skill-tag:not(.primary) { background: var(--chip-bg); border: 1px solid var(--border); color: var(--fg); }
+
 /* Responsive */
 @media (max-width: 768px) {
   .header-inner { flex-direction: column; align-items: flex-start; }
@@ -252,6 +266,11 @@ footer a:hover { text-decoration: underline; }
   <div class="stat-card"><div class="stat-label">Pending Review</div><div class="stat-value pending" id="statPending">0</div><div class="stat-sub">Awaiting action</div></div>
   <div class="stat-card"><div class="stat-label">Applied</div><div class="stat-value applied" id="statApplied">0</div><div class="stat-sub">Applications sent</div></div>
   <div class="stat-card"><div class="stat-label">Skipped</div><div class="stat-value skipped" id="statSkipped">0</div><div class="stat-sub">With reasons</div></div>
+</div>
+
+<div class="applied-section" id="appliedSection" style="display:none;padding:20px 24px;max-width:1500px;margin:0 auto;">
+  <h3 style="font-size:0.875rem;font-weight:700;color:var(--muted-strong);text-transform:uppercase;letter-spacing:0.05em;margin-bottom:16px;">Applied Jobs</h3>
+  <div class="jobs-grid" style="grid-template-columns:repeat(auto-fill,minmax(380px,1f));gap:20px;"></div>
 </div>
 
 <div class="filters">
@@ -404,7 +423,8 @@ function renderStatusTabs() {
   tabs.forEach(t => {
     let count = 0;
     if (t.key === 'all') count = allJobs.length;
-    else count = allJobs.filter(j => getJobStatus(j.url) === t.key).length;
+    else if (t.key === 'applied') count = allJobs.filter(j => getJobStatus(j.url) === 'applied').length;
+    else count = allJobs.filter(j => getJobStatus(j.url) === t.key && getJobStatus(j.url) !== 'applied').length;
     container.appendChild(makeChip(t.label, count, 'status', t.key, t.key === currentFilters.status));
   });
 }
@@ -423,12 +443,28 @@ function onFilterClick(filterType, value) {
   currentFilters[filterType] = value;
   document.querySelectorAll(`.chip[data-filter="${filterType}"]`).forEach(c => c.classList.toggle('active', c.dataset.value === value));
   filterAndRenderJobs();
+
+  // When applying 'Applied' filter, ensure applied section is shown
+  if (filterType === 'status' && value === 'applied') {
+    document.getElementById('appliedSection').style.display = 'block';
+  } else {
+    document.getElementById('appliedSection').style.display = 'none';
+  }
 }
 
 // --- Filtering ---
 function filterAndRenderJobs() {
+  const filterStatus = currentFilters.status;
   let filtered = allJobs.filter(j => {
-    if (currentFilters.status !== 'all' && getJobStatus(j.url) !== currentFilters.status) return false;
+    const status = getJobStatus(j.url);
+
+    // When filtering by a non-applied status, exclude applied jobs from the main grid
+    if (filterStatus !== 'all' && filterStatus !== 'applied' && status === 'applied') return false;
+    // When on Applied tab, only show applied jobs
+    if (filterStatus === 'applied' && status !== 'applied') return false;
+    if (filterStatus === 'pending' && status !== 'pending') return false;
+    if (filterStatus === 'skipped' && status !== 'skipped') return false;
+
     if (currentFilters.portal !== 'all' && j.portal !== currentFilters.portal) return false;
     if (currentFilters.freshness !== 'all') {
       const now = new Date();
@@ -461,12 +497,56 @@ function filterAndRenderJobs() {
 
 function renderJobsGrid(jobs) {
   const grid = document.getElementById('jobsGrid');
+  const appliedSection = document.getElementById('appliedSection');
   const empty = document.getElementById('emptyState');
-  if (jobs.length === 0) { grid.style.display = 'none'; empty.style.display = 'flex'; return; }
+
+  // Separate applied jobs from pending/skipped
+  const appliedJobs = jobs.filter(j => getJobStatus(j.url) === 'applied');
+  const otherJobs = jobs.filter(j => getJobStatus(j.url) !== 'applied');
+
+  // Show applied jobs in a separate section
+  if (appliedJobs.length > 0) {
+    appliedSection.innerHTML = appliedJobs.map((j, i) => appliedJobCard(j, i+1)).join('');
+    appliedSection.style.display = 'block';
+  } else {
+    appliedSection.innerHTML = '';
+    appliedSection.style.display = 'none';
+  }
+
+  // Render non-applied jobs in the main grid
+  if (otherJobs.length === 0) { grid.style.display = 'none'; empty.style.display = 'flex'; return; }
   empty.style.display = 'none';
   grid.style.display = 'grid';
-  grid.innerHTML = jobs.map((j, i) => jobCard(j, i+1)).join('');
+  grid.innerHTML = otherJobs.map((j, i) => jobCard(j, i+1)).join('');
   attachCardListeners();
+}
+
+function appliedJobCard(j, rank) {
+  const status = getJobStatus(j.url);
+  const matchClass = j.match >= 85 ? 'high' : j.match >= 70 ? 'mid' : 'low';
+  const portalClass = j.portal.toLowerCase().replace(' ', '');
+  const skills = j.skills ? j.skills.split(',').map(s => s.trim()).filter(Boolean) : [];
+  const primarySkills = skills.filter(s => ['php','laravel','codeigniter','mysql','react','vue','rest api','api'].includes(s.toLowerCase()));
+  const otherSkills = skills.filter(s => !primarySkills.includes(s));
+
+  return `
+    <div class="applied-job-card" style="background:var(--card);border:1px solid var(--card-border);border-radius:var(--radius);padding:20px;margin-bottom:16px;">
+      <div style="display:flex;align-items:center;gap:12px;margin-bottom:12px;">
+        <span class="portal-tag ${portalClass}" style="font-size:0.7rem;padding:4px 10px;">${escapeHtml(j.portal)}</span>
+        <span class="applied-status" style="color:var(--applied);font-weight:700;">APPLIED</span>
+      </div>
+      <h4 style="font-size:1rem;font-weight:700;color:var(--fg);margin-bottom:8px;">${escapeHtml(j.title)}</h4>
+      <p style="font-size:0.875rem;color:var(--muted);margin-bottom:12px;">${escapeHtml(j.company)} • ${escapeHtml(j.city)}</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;font-size:0.7rem;">
+        ${primarySkills.map(s => `<span style="background:rgba(139,92,246,0.1);color:var(--accent);border:1px solid rgba(139,92,246,0.3);padding:2px 6px;border-radius:var(--radius-xs);">${escapeHtml(s)}</span>`).join('')}
+        ${otherSkills.map(s => `<span style="background:var(--chip-bg);border:1px solid var(--border);color:var(--fg);padding:2px 6px;border-radius:var(--radius-xs);">${escapeHtml(s)}</span>`).join('')}
+      </div>
+      <div style="font-size:0.7rem;color:var(--muted);">
+        <span>Match: ${j.match}%</span>
+        ${j.posted ? `<span>• Posted: ${j.posted}</span>` : ''}
+      </div>
+    </div>
+  `;
 }
 
 function jobCard(j, rank) {
@@ -479,9 +559,10 @@ function jobCard(j, rank) {
   const skills = j.skills ? j.skills.split(',').map(s => s.trim()).filter(Boolean) : [];
   const primarySkills = skills.filter(s => ['php','laravel','codeigniter','mysql','react','vue','rest api','api'].includes(s.toLowerCase()));
   const otherSkills = skills.filter(s => !primarySkills.includes(s));
+  const isApplied = status === 'applied';
 
   return `
-    <article class="job-card${isNewJob ? ' new-card' : ''}" data-url="${escapeHtml(j.url)}">
+    <article class="job-card${isNewJob ? ' new-card' : ''}" data-url="${escapeHtml(j.url)}" data-status="${status}">
       <div class="job-header">
         <div class="job-rank ${rankClass}">${rank}</div>
         <div class="job-info">
@@ -491,6 +572,7 @@ function jobCard(j, rank) {
             ${j.city ? `<span>📍 ${escapeHtml(j.city)}</span>` : ''}
             <span class="portal-tag ${portalClass}">${escapeHtml(j.portal)}</span>
             ${isNewJob ? '<span class="new-badge">NEW</span>' : ''}
+            ${isApplied && `<span class="applied-badge">APPLIED</span>`}
           </div>
         </div>
       </div>
@@ -510,24 +592,29 @@ function jobCard(j, rank) {
         </div>
       </div>` : ''}
       <div class="job-footer">
-        <div class="status-select">
-          <button class="status-btn ${status} active" data-url="${escapeHtml(j.url)}" data-status="${status}">${capitalize(status)}</button>
-          <div class="status-menu" data-url="${escapeHtml(j.url)}">
-            <button data-status="pending">Pending</button>
-            <button data-status="applied">Applied</button>
-            <hr>
-            <button class="reason-btn" data-status="skipped" data-reason="Not interested">Skipped: Not interested</button>
-            <button class="reason-btn" data-status="skipped" data-reason="Wrong stack">Skipped: Wrong stack</button>
-            <button class="reason-btn" data-status="skipped" data-reason="Too junior">Skipped: Too junior</button>
-            <button class="reason-btn" data-status="skipped" data-reason="Too senior">Skipped: Too senior</button>
-            <button class="reason-btn" data-status="skipped" data-reason="Location">Skipped: Location</button>
-            <button class="reason-btn" data-status="skipped" data-reason="Other">Skipped: Other</button>
-          </div>
-        </div>
-        <button class="apply-btn" data-url="${escapeHtml(j.url)}">
+        ${isApplied ? `
+          <div class="status-applied">
+            <span class="applied-status">Applied</span>
+            ${j.portal !== undefined ? `<span class="portal-note">Applied via ${escapeHtml(j.portal)}</span>` : ''}
+          </div>` : `
+          <div class="status-select">
+            <button class="status-btn ${status} active" data-url="${escapeHtml(j.url)}" data-status="${status}">${capitalize(status)}</button>
+            <div class="status-menu" data-url="${escapeHtml(j.url)}">
+              <button data-status="pending">Pending</button>
+              <button data-status="applied">Applied</button>
+              <hr>
+              <button class="reason-btn" data-status="skipped" data-reason="Not interested">Skipped: Not interested</button>
+              <button class="reason-btn" data-status="skipped" data-reason="Wrong stack">Skipped: Wrong stack</button>
+              <button class="reason-btn" data-status="skipped" data-reason="Too junior">Skipped: Too junior</button>
+              <button class="reason-btn" data-status="skipped" data-reason="Too senior">Skipped: Too senior</button>
+              <button class="reason-btn" data-status="skipped" data-reason="Location">Skipped: Location</button>
+              <button class="reason-btn" data-status="skipped" data-reason="Other">Skipped: Other</button>
+            </div>
+          </div>`}
+        ${isApplied ? '' : `<button class="apply-btn" data-url="${escapeHtml(j.url)}">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
           Apply Now
-        </button>
+        </button>`}
       </div>
       ${status === 'skipped' && statusMap[j.url]?.reason ? `<div class="skipped-reason">${escapeHtml(statusMap[j.url].reason)}</div>` : ''}
     </article>
@@ -535,8 +622,17 @@ function jobCard(j, rank) {
 }
 
 function attachCardListeners() {
+  // Handle status button clicks - but disable for applied jobs
   document.querySelectorAll('.status-btn').forEach(btn => {
-    btn.addEventListener('click', e => toggleStatusMenu(e, btn));
+    btn.addEventListener('click', e => {
+      const card = btn.closest('.job-card');
+      if (card && card.dataset.status === 'applied') {
+        // Show a visual indication that this job is already applied
+        e.stopPropagation();
+        return;
+      }
+      toggleStatusMenu(e, btn);
+    });
   });
   document.querySelectorAll('.status-menu button').forEach(btn => {
     btn.addEventListener('click', e => selectStatus(e, btn));
@@ -550,9 +646,11 @@ function attachCardListeners() {
   document.querySelectorAll('.job-card').forEach(card => {
     card.addEventListener('click', e => {
       if (e.target.closest('a') || e.target.closest('button') || e.target.closest('.status-menu')) return;
+      // Skip clicking on applied jobs in the main grid
+      if (card.dataset.status === 'applied') return;
       window.open(card.dataset.url, '_blank', 'noopener');
     });
-    card.style.cursor = 'pointer';
+    card.style.cursor = card.dataset.status !== 'applied' ? 'pointer' : 'default';
   });
   document.addEventListener('click', closeAllStatusMenus);
 }

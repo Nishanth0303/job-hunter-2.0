@@ -3,3 +3,4 @@ out/
 *.pyc
 .DS_Store
 config.py
+config.template.py

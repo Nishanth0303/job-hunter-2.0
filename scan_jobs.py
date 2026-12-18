@@ -36,7 +36,7 @@ PORTALS = {
 }
 CAREER_HINT = re.compile(r"(jobdetails|job-details|/job/|/jobs/|jobid|requisition|/position)", re.I)
 LIST_PAGE = re.compile(r"(/search|[?&](q|keyword|query|text)=|jobs-in-|-jobs-in|/jobs/?$|job-vacancies|/results?\b)", re.I)
-NO_LIVENESS = ("naukri.com", "linkedin.com", "indeed.com", "glassdoor", "jooble.org")
+NO_LIVENESS = ("naukri.com", "linkedin.com", "indeed.com", "glassdoor")
 
 
 def now(): return dt.datetime.now(IST)
@@ -128,75 +128,50 @@ def resume_match_summary(title, text):
 
 
 # ---------------------------------------------------------------- sources
-class Budget:
-    serper_calls = 0
+def firecrawl_search(query, errors):
+    """Search jobs using Firecrawl API.
+    Firecrawl supports search via their REST endpoint.
+    Docs: https://firecrawl.dev/docs/api
+    """
+    if not C.FIRECRAWL_API_KEY:
+        errors.append("FIRECRAWL_API_KEY not configured")
+        return []
 
-def serper(query, errors):
-    if Budget.serper_calls >= C.MAX_SERPER_CALLS: return []
-    Budget.serper_calls += 1
-    r = requests.post("https://google.serper.dev/search", timeout=30,
-        headers={"X-API-KEY": C.SERPER_API_KEY, "Content-Type": "application/json"},
-        json={"q": query, "gl": "in", "hl": "en", "num": 10, "tbs": C.FRESHNESS})
-    if r.status_code != 200:
-        raise RuntimeError(f"Serper HTTP {r.status_code}: {r.text[:120]}")
-    return r.json().get("organic", [])
+    try:
+        r = requests.post(
+            "https://api.firecrawl.dev/v1/search",
+            timeout=60,
+            headers={"Authorization": f"Bearer {C.FIRECRAWL_API_KEY}", "Content-Type": "application/json"},
+            json={"query": query, "limit": 20, "location": "India", "filters": {"domains": []}}
+        )
+        if r.status_code != 200:
+            errors.append(f"Firecrawl HTTP {r.status_code}: {r.text[:120]}")
+            return []
+        return r.json().get("results", [])
+    except Exception as e:
+        errors.append(f"Firecrawl error: {str(e)[:160]}")
+        return []
 
-def from_serper(stats):
-    enabled = [PORTALS[p][0] for p in C.ENABLED_PORTALS if p in PORTALS]
-    groups = [enabled[i:i + 4] for i in range(0, len(enabled), 4)]
-    queries = []
-    for city in C.CITIES:
-        for g in groups:
-            queries.append((city, "(" + " OR ".join("site:" + s for s in g) + f") {C.SEARCH_TERMS} \"{city}\""))
-        if C.CAREER_SITES:
-            queries.append((city, "(" + " OR ".join("site:" + s for s in C.CAREER_SITES) + f") {C.SEARCH_TERMS} \"{city}\""))
+
+def from_firecrawl(stats):
     out = []
-    for city, q in queries:
-        try:
-            for o in serper(q, stats):
-                title, company = clean_title(o.get("title", ""))
-                out.append(dict(title=title, company=company, city=city, url=o["link"],
-                                text=o.get("snippet", ""), posted=o.get("date", ""), via="Serper"))
-            stats["Serper"]["ok"] += 1
-        except Exception as e:
-            stats["Serper"]["errors"].append(str(e)[:160])
-    return out
-
-def from_jooble(stats):
-    out = []
-    for city in C.CITIES:
-        for kw in C.JOOBLE_KEYWORDS:
-            try:
-                r = requests.post(f"https://jooble.org/api/{C.JOOBLE_API_KEY}", timeout=30,
-                                  json={"keywords": kw, "location": city, "page": 1})
-                if r.status_code != 200: raise RuntimeError(f"Jooble HTTP {r.status_code}: {r.text[:100]}")
-                for j in r.json().get("jobs", []):
-                    out.append(dict(title=strip_html(j.get("title")), company=j.get("company", ""),
-                        city=j.get("location") or city, url=j["link"], text=strip_html(j.get("snippet")),
-                        posted=(j.get("updated") or "")[:10], via="Jooble", src=j.get("source", "")))
-                stats["Jooble"]["ok"] += 1
-            except Exception as e:
-                stats["Jooble"]["errors"].append(str(e)[:160])
-    return out
-
-def from_adzuna(stats):
-    out = []
-    if not (C.ADZUNA_APP_ID and C.ADZUNA_APP_KEY): return out
     for city in C.CITIES:
         try:
-            r = requests.get("https://api.adzuna.com/v1/api/jobs/in/search/1", timeout=30, params={
-                "app_id": C.ADZUNA_APP_ID, "app_key": C.ADZUNA_APP_KEY, "what": "php laravel developer",
-                "where": city, "results_per_page": 20, "max_days_old": 14})
-            if r.status_code != 200: raise RuntimeError(f"Adzuna HTTP {r.status_code}")
-            for j in r.json().get("results", []):
-                out.append(dict(title=strip_html(j["title"]), company=j.get("company", {}).get("display_name", ""),
-                    city=j.get("location", {}).get("display_name", city), url=j["redirect_url"],
-                    text=strip_html(j.get("description")), posted=(j.get("created") or "")[:10], via="Adzuna"))
-            stats["Adzuna"]["ok"] += 1
+            query = f'(PHP OR Laravel OR CodeIgniter OR "Vue.js") ("developer" OR "engineer") "{city}"'
+            results = firecrawl_search(query, stats)
+            for r in results:
+                url = r.get("url") or r.get("link", "")
+                if not url: continue
+                title = r.get("title") or r.get("name") or ""
+                company = r.get("company") or r.get("organization") or ""
+                city_match = city
+                out.append(dict(title=strip_html(title), company=strip_html(company), city=city_match, url=url,
+                                text=strip_html(r.get("description") or r.get("snippet") or ""),
+                                posted=r.get("publishedAt") or r.get("date") or "", via="Firecrawl"))
+            stats["Firecrawl"]["ok"] += 1
         except Exception as e:
-            stats["Adzuna"]["errors"].append(str(e)[:160])
+            stats["Firecrawl"]["errors"].append(str(e)[:160])
     return out
-
 
 # ---------------------------------------------------------------- pipeline
 def accept(j):
@@ -224,8 +199,7 @@ def accept(j):
                        "qa engineer", "test engineer", "support engineer", "systems engineer"]
     if any(p in title for p in primary_non_php): return None
 
-    if j["via"] == "Serper": return portal_of(j["url"])
-    if j["via"] == "Jooble": return "Jooble" + (f" ({j['src']})" if j.get("src") else "")
+    if j["via"] == "Firecrawl": return portal_of(j["url"]) if portal_of(j["url"]) else "Firecrawl"
     return j["via"]
 
 def still_open(url):
@@ -263,10 +237,10 @@ def run(dry=False, force=False, collected=None):
     h = now().hour
     if not force and not (C.ACTIVE_HOURS_IST[0] <= h < C.ACTIVE_HOURS_IST[1]):
         print(f"Outside active hours ({h}h IST) - skipping."); return
-    stats = {s: {"ok": 0, "errors": []} for s in ("Serper", "Jooble", "Adzuna")}
+    stats = {s: {"ok": 0, "errors": []} for s in ("Firecrawl",)}
     if collected is None:
         collected = []
-        for fn in (from_serper, from_jooble, from_adzuna):
+        for fn in (from_firecrawl,):
             try: collected += fn(stats)
             except Exception as e: print("source failed:", e)
     state = load_state(); jobs, keys = state["jobs"], state["keys"]
@@ -292,7 +266,7 @@ def run(dry=False, force=False, collected=None):
                    key=lambda r: -r["match"])[:C.MAX_JOBS_PER_EMAIL]
     total_ok = sum(s["ok"] for s in stats.values())
     state["stats"], state["updated"] = stats, now().isoformat()
-    print(f"collected={len(collected)} added={added} to_email={len(fresh)} serper_calls={Budget.serper_calls}")
+    print(f"collected={len(collected)} added={added} to_email={len(fresh)} firecrawl_calls={stats.get('Firecrawl', {}).get('ok', 0)}")
     if fresh:
         if send_jobs_email(fresh, dry):
             for r in fresh: r["emailed"] = True
